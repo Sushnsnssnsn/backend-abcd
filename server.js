@@ -47,9 +47,13 @@ function auth(req, res, next) {
 }
 
 async function registrar(acao, detalhes) {
-  await supabase.from('historico').insert({ acao, detalhes }).throwOnError().catch(() => {});
+  const { error } = await supabase.from('historico').insert({ acao, detalhes });
+  if (error) console.log('Erro ao registrar histórico:', error.message);
+
   if (DISCORD_WEBHOOK_LOGS) {
-    await enviarDiscord(DISCORD_WEBHOOK_LOGS, `**${acao}**\n${detalhes || ''}`).catch(() => {});
+    try {
+      await enviarDiscord(DISCORD_WEBHOOK_LOGS, `**${acao}**\n${detalhes || ''}`);
+    } catch (_) {}
   }
 }
 
