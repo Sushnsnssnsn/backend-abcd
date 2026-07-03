@@ -217,7 +217,18 @@ app.get('/api/historico', auth, async (_, res) => {
   res.json({ ok: true, data });
 });
 
-app.listen(PORT, () => console.log(`API online na porta ${PORT}`));
+app.delete('/api/formularios/:id', auth, async (req, res) => {
+  const { error } = await supabase
+    .from('formularios')
+    .delete()
+    .eq('id', req.params.id);
+
+  if (error) {
+    return res.status(400).json({ erro: error.message });
+  }
+
+  res.json({ ok: true });
+});app.listen(PORT, () => console.log(`API online na porta ${PORT}`));
 
 app.delete('/api/formularios/:id', auth, async (req, res) => {
   const { error } = await supabase
