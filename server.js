@@ -236,3 +236,20 @@ app.delete('/api/formularios/:id', auth, async (req, res) => {
 
   res.json({ ok: true });
 });
+
+app.patch('/api/formularios/:id/status', auth, async (req, res) => {
+  const { status } = req.body;
+
+  const { data, error } = await supabase
+    .from('formularios')
+    .update({ status })
+    .eq('id', req.params.id)
+    .select()
+    .single();
+
+  if (error) {
+    return res.status(400).json({ erro: error.message });
+  }
+
+  res.json(data);
+});
